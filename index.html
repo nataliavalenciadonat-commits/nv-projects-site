@@ -105,14 +105,17 @@
   .portrait { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--panel); position: relative; }
   .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; }
   .name { margin: 0; font-weight: 700; font-variation-settings: "wdth" 100; font-size: clamp(40px, 6vw, 80px); line-height: .96; letter-spacing: -.02em; }
-  .dim { position: relative; margin-top: 22px; height: 18px; border-left: 1px solid var(--redline); border-right: 1px solid var(--redline); color: var(--redline); }
+  .dim { position: relative; margin-top: 22px; height: 24px; border-left: 1px solid var(--redline); border-right: 1px solid var(--redline); color: var(--redline); }
   .dim::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--redline); }
-  .dim span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--paper); padding: 0 10px; font-size: 13px; font-variation-settings: "wdth" 85; white-space: nowrap; }
+  .dim span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--paper); padding: 0 12px; font-size: 17px; font-variation-settings: "wdth" 85; white-space: nowrap; }
   .lede { max-width: 30em; margin: 28px 0 0; font-size: 20px; line-height: 1.45; }
-  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 32px; border: 1.5px solid var(--line); }
-  .doors a { display: block; padding: 16px 18px; text-decoration: none; background: var(--panel); }
+  .doors strong .nw { display: inline; font-size: inherit; color: inherit; white-space: nowrap; }
+  @media (max-width: 1119px) and (min-width: 861px) { .doors strong .nw { white-space: normal; } }
+  .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 32px; border: 1.5px solid var(--line); }
+  .doors a { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; text-decoration: none; background: var(--panel); }
+  .doors a > span { margin-top: auto; min-height: 3.1em; } /* gray lines sit at the bottom, aligned across the boxes */
   .doors a + a { border-left: 1.5px solid var(--line); }
-  .doors strong { display: block; font-size: 18px; font-variation-settings: "wdth" 110; }
+  .doors strong { display: block; font-size: 17px; font-variation-settings: "wdth" 100; }
   .doors span { display: block; font-size: 14px; color: var(--graphite); }
   .doors a:hover strong { color: var(--redline); }
   @media (prefers-reduced-motion: no-preference) {
@@ -197,6 +200,8 @@
     .hero, .head, .about, .request { grid-template-columns: 1fr; gap: 24px; }
     .hero { padding-bottom: 56px; }
     .request form { grid-template-columns: 1fr; }
+    .doors { grid-template-columns: 1fr; }
+    .doors a + a { border-left: 0; border-top: 1.5px solid var(--line); }
     .collage { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 48px; gap: 8px; }
     .tile, #biennial .tile { grid-column: span 3 !important; grid-row: span 4 !important; }
     .tile.t1, #biennial .tile.t1 { grid-column: 1 / 7 !important; grid-row: span 6 !important; }
@@ -229,10 +234,11 @@
     <div>
       <h1 class="name">Natalia E. Valencia Donat</h1>
       <div class="dim" aria-hidden="true"><span>Assoc. AIA, LEED AP BD+C, New York</span></div>
-      <p class="lede">Design lead and project manager in New York, and President of the NYC Architecture Biennial.</p>
+      <p class="lede">Design lead and project manager in New York<br>President, NYC Architecture Biennial</p>
       <nav class="doors" aria-label="Main sections">
-        <a href="#architecture"><strong>Architecture</strong><span>Projects and full portfolio</span></a>
-        <a href="#biennial"><strong>NYC Architecture Biennial</strong><span>President, events and awards</span></a>
+        <a href="#architecture"><strong>Architecture</strong><span>Projects<br>Full portfolio</span></a>
+        <a href="#biennial"><strong><span class="nw">NYC Architecture</span> Biennial</strong><span>President duties<br>Events and iN Award</span></a>
+        <a href="interiors/"><strong>Interior Design</strong><span>Furniture picks</span></a>
       </nav>
     </div>
   </header>
@@ -305,7 +311,7 @@
   <div class="full who"><small>nv-projects.com</small>Natalia E. Valencia Donat</div>
   <div class="cell"><small>Credentials</small><span style="white-space: nowrap;">Assoc. AIA, LEED AP BD+C</span></div>
   <div class="cell"><small>Location</small>New York</div>
-  <div class="full"><nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#biennial">NYCAB</a><a href="#contact">Contact</a><a href="https://www.instagram.com/nycarchitecturebiennial/" target="_blank" rel="noopener">Instagram</a><a id="li-nav" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></nav></div>
+  <div class="full"><nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#biennial">NYCAB</a><a href="interiors/">NV Interiors</a><a href="#contact">Contact</a><a href="https://www.instagram.com/nycarchitecturebiennial/" target="_blank" rel="noopener">Instagram</a><a id="li-nav" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a></nav></div>
 </aside>
 
 <script>
