@@ -117,7 +117,7 @@
       <div class="dim"><span>by Natalia E. Valencia Donat, Assoc. AIA, LEED AP BD+C</span></div>
     </div>
     <div>
-      <p class="lede">Pieces I would use in my own projects, chosen for their genuine materials and careful craft.</p>
+      <p class="lede">Pieces I would use in my own projects, chosen with quality and cost in mind: genuine materials, careful craft and a fair price.</p>
     </div>
   </header>
 
@@ -161,6 +161,13 @@
       tip: "Check the height against your mattress. The top should sit just below or level with it.",
       colors: ["#5a3d2b", "#8a6244"],
       sketch: { type: "nightstand", w: 13.78, d: 15.75, h: 19.69 } },
+    { room: "Bedroom", title: "Nightstands in solid walnut, set of two", asin: "B0D4DPDPP6", fsc: false,
+      material: "Solid walnut, natural walnut finish",
+      features: "Set of two, open shelf and two drawers, rounded corners, a good choice with children at home",
+      why: "A matching pair with an open shelf for books and a lamp, and two drawers for everything else. Built with traditional mortise and tenon joints.",
+      tip: "The back is cut to clear the baseboard, so each nightstand can sit flush against the wall.",
+      colors: ["#4a3222", "#6b4a33"],
+      sketch: { type: "shelfstand", w: 16.53, d: 13.77, h: 23.23 } },
     { room: "Living room", title: "Nesting coffee tables in solid oak", asin: "B0DG5D3YJJ",
       material: "Solid oak, natural finish",
       features: "Nest together to save space, oval tops with no corners, a good choice with children at home",
@@ -175,13 +182,34 @@
       tip: "Choose a table roughly two-thirds the length of your sofa.",
       colors: ["#c4a273"],
       sketch: { type: "coffee", w: 47.24, d: 22.05, h: 16.53 } },
+    { room: "Living room", title: "Sofa in top-grain leather", asin: "B0GC68NDD9", fsc: false,
+      material: "Genuine top-grain leather, solid wood frame and legs",
+      features: "Three seats, tufted back and seat, two bolster pillows, wipes clean with a damp cloth",
+      why: "I chose this one with both quality and cost in mind: genuine top-grain leather and a solid wood frame, at a price that is rare for real leather.",
+      tip: "Leave about 18 in between the sofa and the coffee table.",
+      colors: ["#1c1c1c", "#5a3a28"],
+      sketch: { type: "sofa", w: 80, d: 34, h: 33.5, arm: 25, seat: 17.5, leg: 6.7, armW: 5 } },
     { room: "Dining room", title: "Extendable dining table in solid oak", asin: "B0FG2YW3RH",
       material: "Solid oak, natural finish",
       features: "Extends to seat more guests, rounded corners, a good choice with children at home",
       why: "Suits an apartment day to day and opens up to seat more when you host. A good fit for open-plan living where the table has to adapt.",
       tip: "Allow about 36 in behind each chair so people can sit and stand comfortably.",
       colors: ["#d0b185", "#9d7b52"],
-      sketch: { type: "dining", l: 47.2, lx: 63, d: 29.5, h: 29.5 } }
+      sketch: { type: "dining", l: 47.2, lx: 63, d: 29.5, h: 29.5 } },
+    { room: "Dining room", title: "Dining chairs in solid oak, set of four", asin: "B0DGX65D3W", fsc: false,
+      material: "Solid oak frame, gray fabric seat",
+      features: "Set of four, curved butterfly-wing backrest, padded seat",
+      why: "A light mid-century chair with a curved backrest that wraps around you. They pair well with the extendable oak dining table.",
+      tip: "Plan about 24 in of table edge for each chair.",
+      colors: ["#c9a46e", "#9a9a96"],
+      sketch: { type: "chair", w: 16.73, d: 17.12, h: 30.71 } },
+    { room: "Home office", title: "Office chair in genuine leather", asin: "B0HHSFMQR9", fsc: false,
+      material: "Genuine leather, polished aluminum frame and base",
+      features: "Padded seat and backrest, padded armrests, adjustable tilt, swivels on casters",
+      why: "A classic mid-century office chair in genuine leather and polished aluminum, picked with quality and cost in mind.",
+      tip: "When you sit, your elbows should rest level with the desk.",
+      colors: ["#b07a4a", "#c9cccf"],
+      sketch: { type: "office", w: 23.6, d: 23.6, h: 44.9 } }
   ];
 
   // ---- Hand-drawn 3D sketches: white lines, orange dimensions in inches ----
@@ -338,6 +366,94 @@
       s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
       s.dim([w, 0, 0], [w, d, 0], [6, 0, 0], "D " + inch(d));
       s.dim([0, d, 0], [0, d, h], [-4, 4, 0], "H " + inch(h));
+    } else if (spec.type === "shelfstand") {
+      const { w, d, h } = spec, zb = 6.5, ins = 1.6, r = 2.2;
+      s.leg(ins, ins, zb, -0.9, -0.9, 0.65, 0.4);
+      [[w - ins, ins, 0.9, -0.9], [ins, d - ins, -0.9, 0.9], [w - ins, d - ins, 0.9, 0.9]].forEach(l => s.leg(l[0], l[1], zb, l[2], l[3], 0.65, 0.4));
+      s.frontRoundBox(0, w, zb, h, 0, d, r);
+      const fr = (x0, x1, z0, z1, rr, kind) => {        // rounded rectangle on the front face
+        const c = [[x1 - rr, z1 - rr], [x0 + rr, z1 - rr], [x0 + rr, z0 + rr], [x1 - rr, z0 + rr]], p = [];
+        for (let a = 0; a < 360; a += 15) { const k = Math.floor(a / 90), q = a * Math.PI / 180; p.push([c[k][0] + rr * Math.cos(q), d, c[k][1] + rr * Math.sin(q)]); }
+        s.path(p, kind, true);
+      };
+      const m = 1.3, top = h - m, open = top - 6.2, mid = (zb + m + open - 0.5) / 2;
+      fr(m, w - m, open, top, 1.2, "ink");                                          // open shelf
+      s.line([m + 0.6, d - 2.2, open + 0.05], [w - m - 2.6, d - 2.2, open + 0.05], "soft");   // shelf depth
+      s.line([m + 0.2, d - 0.2, open + 0.05], [m + 0.6, d - 2.2, open + 0.05], "soft");
+      [[zb + m, mid - 0.2], [mid + 0.2, open - 0.5]].forEach(([z0, z1]) => {
+        s.path([[m, d, z0], [w - m, d, z0], [w - m, d, z1], [m, d, z1]], "thin", true);
+        fr(w / 2 - 1.4, w / 2 + 1.4, z1 - 1.1, z1 - 0.5, 0.3, "thin");               // slot pull
+      });
+      s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [6, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-4, 4, 0], "H " + inch(h));
+    } else if (spec.type === "chair") {
+      const { w, d, h } = spec, zs = 17.8, N = 18;
+      const bar = (pts, wd, kind) => {                     // a tapered wooden member through several points
+        const n = pts.length - 1, L = pts.map((p, i) => [p[0] - wd * (1 - 0.35 * i / n), p[1], p[2]]), R = pts.map((p, i) => [p[0] + wd * (1 - 0.35 * i / n), p[1], p[2]]);
+        s.path(L.concat(R.reverse()), kind || "ink", true, true);
+      };
+      // back legs run up into the back posts, angled back
+      bar([[1.3, -1.4, 0], [1.3, 1.4, zs - 1.4], [1.3, 0.6, zs + 3], [1.1, -1.2, h - 2.4]], 0.6);
+      bar([[w - 1.3, -1.4, 0], [w - 1.3, 1.4, zs - 1.4], [w - 1.3, 0.6, zs + 3], [w - 1.1, -1.2, h - 2.4]], 0.6);
+      bar([[1.4, d + 0.8, 0], [1.4, d - 1.6, zs - 1.4]], 0.45);                    // front legs, slightly splayed
+      bar([[w - 1.4, d + 0.8, 0], [w - 1.4, d - 1.6, zs - 1.4]], 0.45);
+      s.roundBox(0.6, 0.8, w - 0.6, d - 0.4, zs - 2.6, zs - 1.4, 0.8);            // wooden seat frame
+      s.roundBox(0, 0.2, w, d, zs - 1.4, zs, 3.2);                                  // padded seat cushion
+      const top = [], low = [], back = [];                                          // curved butterfly-wing backrest
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, bow = Math.sin(Math.PI * u), x = -1.6 + (w + 3.2) * u, y = -0.6 - 2.8 * bow;
+        top.push([x, y, h - 0.7 * bow]); low.push([x, y, h - 4.4 - 1.4 * bow + 1.2 * (1 - bow)]); back.push([x, y - 0.7, h - 0.7 * bow]);
+      }
+      s.path(back.concat(top.slice().reverse()), "none", true, true);
+      s.path(top.concat(low.slice().reverse()), "ink", true, true);
+      s.path(back.slice(N / 2), "thin");
+      s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [7, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-6, 6, 0], "H " + inch(h));
+    } else if (spec.type === "sofa") {
+      const { w, d, h, arm, seat, leg, armW } = spec, bd = 9;
+      [[2, 2], [w - 2, 2], [2, d - 2], [w - 2, d - 2]].forEach(([x, y]) => s.leg(x, y, leg, x < w / 2 ? -0.4 : 0.4, y < d / 2 ? -0.4 : 0.4, 0.8, 0.5));
+      s.roundBox(armW, 0, w - armW, bd, seat - 1, h, 1.6);                          // back cushions
+      s.roundBox(0, 0, armW, d, leg, arm, 1.2);                                     // far arm
+      s.roundBox(armW, bd, w - armW, d, leg, seat, 1.4);                            // seat
+      s.line([w / 2, d, leg + 0.6], [w / 2, d, seat - 0.4], "soft");                // seam between the two seats
+      s.line([w / 2, bd + 0.3, seat], [w / 2, d - 0.4, seat], "soft");
+      s.line([w / 2, bd, seat + 0.4], [w / 2, bd, h - 0.6], "soft");
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) s.pull(armW + 4 + i * (w - 2 * armW - 8) / 7, bd, seat + 5 + j * 6.5, 0.28);   // tufting buttons
+      [[armW + 2.4], [w - armW - 2.4]].forEach(([x]) => { const p = []; for (let a = 0; a < 360; a += 30) { const q = a * Math.PI / 180; p.push([x + 2.4 * Math.cos(q), d - 3, seat + 2.4 + 2.4 * Math.sin(q)]); } s.path(p, "thin", true, true); });   // bolsters
+      s.roundBox(w - armW, 0, w, d, leg, arm, 1.2);                                 // near arm
+      s.dim([0, d, 0], [w, d, 0], [0, 9, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [9, 0, 0], "D " + inch(d));
+      s.dim([0, 0, 0], [0, 0, h], [-6, 6, 0], "H " + inch(h));
+      s.dim([w, d, 0], [w, d, seat], [5, -5, 0], "seat " + inch(seat));
+    } else if (spec.type === "office") {
+      const { w, d, h } = spec, cx = w / 2, cy = d / 2, zs = 19, sw = 2.2;
+      for (let i = 0; i < 5; i++) {                                                // five-star base with casters
+        const a = (i / 5) * Math.PI * 2 + 0.3, ex = cx + 11 * Math.cos(a), ey = cy + 11 * Math.sin(a);
+        s.line([cx, cy, 3.2], [ex, ey, 2], "ink");
+        const p = []; for (let k = 0; k < 360; k += 40) { const q = k * Math.PI / 180; p.push([ex + 0.9 * Math.cos(q), ey, 1 + 0.9 * Math.sin(q)]); }
+        s.path(p, "thin", true, true);
+      }
+      s.path([[cx - 0.9, cy, 3.2], [cx - 0.7, cy, zs - 3.4], [cx + 0.7, cy, zs - 3.4], [cx + 0.9, cy, 3.2]], "ink", true, true);   // column
+      const panel = (u0, u1, v0, v1, at, rr, kind, fill) => {                     // rounded panel on the leaning backrest
+        const c = [[u1 - rr, v1 - rr], [u0 + rr, v1 - rr], [u0 + rr, v0 + rr], [u1 - rr, v0 + rr]], p = [];
+        for (let a = 0; a < 360; a += 15) { const k = Math.floor(a / 90), q = a * Math.PI / 180; p.push(at(c[k][0] + rr * Math.cos(q), c[k][1] + rr * Math.sin(q))); }
+        s.path(p, kind, true, fill);
+      };
+      const BH = h - zs - 2, back = (x, v, off) => [x, 4.2 - 3.6 * (v / BH) - (off || 0), zs + 2 + v];   // v = inches up the backrest
+      panel(sw, w - sw, 0, BH, (x, v) => back(x, v, 1.6), 2.2, "thin", true);       // back thickness
+      panel(sw, w - sw, 0, BH, (x, v) => back(x, v), 2.2, "ink", true);             // backrest
+      [BH / 3, 2 * BH / 3].forEach(v => s.line(back(sw + 0.6, v), back(w - sw - 0.6, v), "soft"));
+      s.path([[0.9, d - 1, zs - 1.2], [0.9, 4.6, zs - 1.2], back(0.9, 0.5, -0.4), back(0.9, BH - 1)], "ink");   // far aluminum side frame
+      s.roundBox(sw, 4.6, w - sw, d, zs - 2.4, zs, 2.2);                            // seat pad
+      s.line([sw + 0.6, cy + 2, zs], [w - sw - 0.6, cy + 2, zs], "soft");
+      s.path([[w - 0.9, d - 1, zs - 1.2], [w - 0.9, 4.6, zs - 1.2], back(w - 0.9, 0.5, -0.4), back(w - 0.9, BH - 1)], "ink");   // near side frame
+      s.roundBox(w - 1.7, 10, w - 0.1, d - 2, zs + 5.8, zs + 7, 0.6);                // near armrest pad
+      s.line([w - 0.9, d - 3, zs + 5.8], [w - 0.9, d - 4, zs - 1], "ink");
+      s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [6, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-6, 6, 0], "H " + inch(h));
     } else if (spec.type === "coffee") {
       const { w, d, h } = spec, zb = 5.6, ins = 2.6, sp = 2.2;
       s.leg(ins, ins, zb, -sp, -sp, 0.8, 0.45);
@@ -385,7 +501,7 @@
     const sk = el("figure", "sketch");
     sk.innerHTML = drawSketch(p.sketch, 7 + i * 101).svg("Hand-drawn sketch of the " + p.title.toLowerCase() + " with its dimensions in inches");
     const h = el("h3", null, p.title);
-    const fsc = el("span", "fsc", "FSC-certified wood");
+    const fsc = p.fsc === false ? null : el("span", "fsc", "FSC-certified wood");
     const specs = el("dl", "specs");
     [["Material", p.material], ["Features", p.features]].forEach(([k, v]) => { specs.append(el("dt", null, k), el("dd", null, v)); });
     const why = el("p", "why"); why.append(el("strong", null, "Why I recommend it: "), p.why);
@@ -398,7 +514,7 @@
     a.target = "_blank"; a.rel = "sponsored nofollow noopener";
     a.setAttribute("aria-label", "View " + p.title + " on Amazon");
     foot.append(sw, a);
-    card.append(no, sk, h, fsc, specs, why, tip, foot);
+    card.append(...[no, sk, h, fsc, specs, why, tip, foot].filter(Boolean));
     grid.appendChild(card);
   });
 </script>
