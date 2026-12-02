@@ -308,7 +308,9 @@
       const ox = pL + (W - pL - pR - (maxX - minX) * k) / 2 - minX * k, oy = pT + (H - pT - pB - (maxY - minY) * k) / 2 - minY * k;
       const T = p => [p[0] * k + ox, p[1] * k + oy];
       const r = this.r, n = v => v.toFixed(1);
+      const CALM = this.calm || 1;                     // some sketches use a steadier hand
       const wob = (a, b, amp, over) => {               // one slightly wobbly pen stroke
+        amp *= CALM; over *= CALM;
         const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
         const o1 = over * (0.3 + r()), o2 = over * (0.3 + r());
         const A = [a[0] - ux * o1, a[1] - uy * o1], B = [b[0] + ux * o2, b[1] + uy * o2];
@@ -318,7 +320,7 @@
       };
       const smooth = pts => {                          // gently wobbly curve through many points
         let d = `M${n(pts[0][0])} ${n(pts[0][1])}`;
-        for (let i = 1; i < pts.length; i++) { const j = (r() - 0.5) * 1.2; d += `L${n(pts[i][0] + j)} ${n(pts[i][1] - j)}`; }
+        for (let i = 1; i < pts.length; i++) { const j = (r() - 0.5) * 1.2 * CALM; d += `L${n(pts[i][0] + j)} ${n(pts[i][1] - j)}`; }
         return d;
       };
       const out = [];
@@ -428,7 +430,7 @@
       s.dim([0, 0, 0], [0, 0, h], [-6, 6, 0], "H " + inch(h));
       s.dim([w, d, 0], [w, d, seat], [5, -5, 0], "seat " + inch(seat));
     } else if (spec.type === "office") {
-      const { w, d, h } = spec, cx = w / 2, cy = d / 2, zs = 19, sw = 2.2;
+      const { w, d, h } = spec, cx = w / 2, cy = d / 2, zs = 20.5, sw = 2.2;
       for (let i = 0; i < 5; i++) {                                                // five-star base with casters
         const a = (i / 5) * Math.PI * 2 + 0.3, ex = cx + 11 * Math.cos(a), ey = cy + 11 * Math.sin(a);
         s.line([cx, cy, 3.2], [ex, ey, 2], "ink");
@@ -441,19 +443,26 @@
         for (let a = 0; a < 360; a += 15) { const k = Math.floor(a / 90), q = a * Math.PI / 180; p.push(at(c[k][0] + rr * Math.cos(q), c[k][1] + rr * Math.sin(q))); }
         s.path(p, kind, true, fill);
       };
-      const BH = h - zs - 2, back = (x, v, off) => [x, 4.2 - 3.6 * (v / BH) - (off || 0), zs + 2 + v];   // v = inches up the backrest
+      s.calm = 0.45;                                                               // straighter lines for this chair
+      const BH = h - zs - 5.5, back = (x, v, off) => [x, 4.2 - 2 * (v / BH) - (off || 0), zs + 2 + v];   // v = inches up the backrest
       panel(sw, w - sw, 0, BH, (x, v) => back(x, v, 1.6), 2.2, "thin", true);       // back thickness
       panel(sw, w - sw, 0, BH, (x, v) => back(x, v), 2.2, "ink", true);             // backrest
-      [BH / 3, 2 * BH / 3].forEach(v => s.line(back(sw + 0.6, v), back(w - sw - 0.6, v), "soft"));
-      s.path([[0.9, d - 1, zs - 1.2], [0.9, 4.6, zs - 1.2], back(0.9, 0.5, -0.4), back(0.9, BH - 1)], "ink");   // far aluminum side frame
+      [BH / 3, 2 * BH / 3].forEach(v => s.line(back(sw + 0.6, v), back(w - sw - 0.6, v), "soft"));   // two seams, three pads
+      const frame = x => s.path([[x, d - 3.2, zs - 1.2], [x, 4.6, zs - 1.2], back(x, 0.5, -0.4), back(x, BH - 5)], "ink");   // aluminum side frame
+      const arm = x => {                                                           // padded armrest on its support
+        s.line([x + 0.8, d - 3.4, zs + 5.8], [x + 0.8, d - 3.4, zs - 1.2], "ink");
+        s.line([x + 0.8, 9.5, zs + 5.8], back(x + 0.8, 4.5, -0.3), "thin");
+        s.roundBox(x, 9, x + 1.6, d - 2, zs + 5.8, zs + 7, 0.6);
+      };
+      frame(0.9);
       s.roundBox(sw, 4.6, w - sw, d, zs - 2.4, zs, 2.2);                            // seat pad
       s.line([sw + 0.6, cy + 2, zs], [w - sw - 0.6, cy + 2, zs], "soft");
-      s.path([[w - 0.9, d - 1, zs - 1.2], [w - 0.9, 4.6, zs - 1.2], back(w - 0.9, 0.5, -0.4), back(w - 0.9, BH - 1)], "ink");   // near side frame
-      s.roundBox(w - 1.7, 10, w - 0.1, d - 2, zs + 5.8, zs + 7, 0.6);                // near armrest pad
-      s.line([w - 0.9, d - 3, zs + 5.8], [w - 0.9, d - 4, zs - 1], "ink");
+      arm(0.1);                                                                    // far arm
+      frame(w - 0.9);
+      arm(w - 1.7);                                                                // near arm
       s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
       s.dim([w, 0, 0], [w, d, 0], [6, 0, 0], "D " + inch(d));
-      s.dim([0, d, 0], [0, d, h], [-6, 6, 0], "H " + inch(h));
+      s.dim([0, d, 0], [0, d, zs + 2 + BH], [-6, 6, 0], "H " + inch(h));
     } else if (spec.type === "coffee") {
       const { w, d, h } = spec, zb = 5.6, ins = 2.6, sp = 2.2;
       s.leg(ins, ins, zb, -sp, -sp, 0.8, 0.45);
