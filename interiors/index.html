@@ -235,6 +235,10 @@
       this.path(backVis, "ink");
       this.line(backVis[0], frontVis[0]); this.line(backVis[backVis.length - 1], frontVis[frontVis.length - 1]);
       this.path(front, "ink", true, true);
+      [12, 78].forEach(a => {                         // two soft lines along the rounded top edge
+        const q = a * Math.PI / 180, x = c[0][0] + r * Math.cos(q), z = c[0][1] + r * Math.sin(q);
+        this.line([x, y0 + 0.6, z], [x, y1 - 0.4, z], "soft");
+      });
     },
     ovalTop(cx, cy, z, rx, ry, t) {
       const ring = (zz, a0, a1) => { const p = []; for (let a = a0; a <= a1 + 0.01; a += 6) { const q = a * Math.PI / 180; p.push([cx + rx * Math.cos(q), cy + ry * Math.sin(q), zz]); } return p; };
@@ -290,7 +294,7 @@
         return d;
       };
       const out = [];
-      const stroke = { ink: ["#F4F4F1", 1.5, 0.95], thin: ["#F4F4F1", 1, 0.8], faint: ["#F4F4F1", 0.8, 0.28], dash: ["#F4F4F1", 1.1, 0.75], ext: ["#FF8C42", 0.8, 0.7] };
+      const stroke = { ink: ["#F4F4F1", 1.5, 0.95], thin: ["#F4F4F1", 1, 0.8], faint: ["#F4F4F1", 0.8, 0.28], dash: ["#F4F4F1", 1.1, 0.75], soft: ["#F4F4F1", 0.9, 0.45], ext: ["#FF8C42", 0.8, 0.7] };
       this.items.forEach(it => {
         if (it.t === "p") {
           const pts = it.pts.map(T);
@@ -325,8 +329,8 @@
       const { w, d, h } = spec, zb = 6.2, ins = 1.3;
       s.leg(ins, ins, zb, -0.3, -0.3, 0.6, 0.42);                                  // back leg
       [[w - ins, ins, 0.3, -0.3], [ins, d - ins, -0.3, 0.3], [w - ins, d - ins, 0.3, 0.3]].forEach(l => s.leg(l[0], l[1], zb, l[2], l[3], 0.6, 0.42));   // legs first, so the body hides their hidden part
-      s.frontRoundBox(0, w, zb, h, 0, d, 1.8);   // rounded corners on the front profile
-      const m = 2.2, mid = (zb + h) / 2;
+      s.frontRoundBox(0, w, zb, h, 0, d, 1.0);   // rounded corners on the front profile
+      const m = 1.4, mid = (zb + h) / 2;
       [[zb + m, mid - 0.25], [mid + 0.25, h - m]].forEach(([z0, z1]) => {
         s.path([[m, d, z0], [w - m, d, z0], [w - m, d, z1], [m, d, z1]], "thin", true);
         s.pull(w / 2, d, (z0 + z1) / 2, 0.45);
