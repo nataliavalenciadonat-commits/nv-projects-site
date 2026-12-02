@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Architects+Daughter&display=swap" rel="stylesheet">
 <style>
   /* Same colors, font and title block as the main page */
   :root {
@@ -47,7 +47,9 @@
   h1 { margin: 0; font-weight: 700; font-variation-settings: "wdth" 100; font-size: clamp(40px, 6vw, 80px); line-height: .96; letter-spacing: -.02em; }
   .dim { position: relative; margin-top: 22px; height: 24px; border-left: 1px solid var(--redline); border-right: 1px solid var(--redline); color: var(--redline); }
   .dim::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--redline); }
-  .dim span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--paper); padding: 0 12px; font-size: 17px; font-variation-settings: "wdth" 85; white-space: nowrap; }
+  .dim span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: var(--paper); padding: 0 12px; font-size: 13px; font-size: min(15px, 3.5cqw); font-variation-settings: "wdth" 85; white-space: nowrap; }
+  .dim { container-type: inline-size; } /* label shrinks to fit the line on small screens */
+  .title-wrap { width: fit-content; min-width: min(100%, 330px); } /* orange line spans the title width */
   .lede { margin: 0; font-size: 20px; line-height: 1.45; max-width: 30em; }
   .disclosure { margin: 14px 0 0; font-size: 14px; color: var(--graphite); }
 
@@ -59,16 +61,25 @@
 
   /* Product cards */
   .picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 36px; }
-  .pick { background: var(--panel); border: 1.5px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-  .pick .no { font-size: 13px; color: var(--redline); font-variant-numeric: tabular-nums; }
+  .pick { background: var(--paper); border: 1.5px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .pick .no { font-size: 13px; color: var(--redline); font-variant-numeric: tabular-nums; white-space: pre; }
+  .sketch { margin: 4px 0 6px; border: 1px solid var(--grid); background-color: var(--paper);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px; background-position: -1px -1px; }
+  .sketch svg { display: block; width: 100%; height: auto; }
+  .sk-label { font-family: "Architects Daughter", "Archivo", sans-serif; fill: #FF8C42; }
   .pick h3 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; font-variation-settings: "wdth" 100; }
-  .pick .room { margin: 0; font-size: 14px; color: var(--graphite); }
+  .pick .fsc { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--redline); margin-top: -4px; }
+  .specs { display: grid; grid-template-columns: 84px 1fr; gap: 6px 12px; margin: 0; font-size: 15px; line-height: 1.4; }
+  .specs dt { color: var(--graphite); }
+  .specs dd { margin: 0; }
+  .pick .why strong { font-weight: 600; }
   .pick p { margin: 0; }
   .pick .tip { border-left: 2px solid var(--redline); padding-left: 12px; font-size: 15px; color: var(--graphite); }
   .pick .tip strong { color: var(--ink); font-weight: 600; }
   .pick .foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .swatches { display: flex; gap: 6px; }
-  .swatches i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--grid); display: block; }
+  .swatches { display: flex; gap: 8px; }
+  .swatches i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--grid); display: block; }
   .btn { font: inherit; font-weight: 600; font-variation-settings: "wdth" 110; background: var(--ink); color: var(--paper); border: 1.5px solid var(--ink); padding: 10px 18px; text-decoration: none; display: inline-block; }
   .btn:hover { background: var(--redline); border-color: var(--redline); color: #fff; }
   .small { font-size: 13px; color: var(--graphite); margin-top: 28px; max-width: 60em; }
@@ -101,23 +112,21 @@
   <a class="back" href="../">&larr; nv-projects.com</a>
 
   <header class="top">
-    <div>
+    <div class="title-wrap">
       <h1>NV Interiors</h1>
-      <div class="dim"><span>by Natalia E. Valencia Donat</span></div>
+      <div class="dim"><span>by Natalia E. Valencia Donat, Assoc. AIA, LEED AP BD+C</span></div>
     </div>
     <div>
-      <p class="lede">Pieces I would put in my own projects, chosen for their genuine materials and careful craft.</p>
+      <p class="lede">Pieces I would use in my own projects, chosen for their genuine materials and careful craft.</p>
     </div>
   </header>
 
   <section aria-labelledby="curator-h">
     <div class="curator">
-      <div><h2 id="curator-h">About the curator</h2></div>
+      <div><h2 id="curator-h">Curator</h2></div>
       <div>
         <p>My name is Natalia Valencia, and the pieces I choose reflect a family tradition of craftsmanship. My grandfather, José Ángel Donat, owned a mill in Argentina, where he designed and crafted furniture for prominent families in the sugar cane industry. His work enhanced their mansions, and I grew up with a deep appreciation for his pieces.</p>
-        <p>As an architect, I have worked with the world’s most prominent architects, such as Cesar Pelli and Kevin Roche, who followed Eero Saarinen, an architect who also designed furniture for his clients. Working with them refined my eye for design and my appreciation for genuine materials. Today, that experience and my grandfather’s standards guide every piece I select: solid wood, natural stone, made to last.</p>
-        <p class="by">Natalia E. Valencia Donat, Assoc. AIA, LEED AP BD+C</p>
-      </div>
+        <p>As an architect, I have worked with the world’s most prominent architects, such as Cesar Pelli and Kevin Roche, who followed Eero Saarinen, an architect who also designed furniture for his clients. Working with them refined my eye for design and my appreciation for genuine materials. Today, that experience and my grandfather’s standards guide every piece I select: solid wood, natural stone, made to last.</p>      </div>
     </div>
   </section>
 
@@ -141,49 +150,251 @@
   // "asin" is the 10-character product code in the Amazon address (amazon.com/dp/XXXXXXXXXX).
   // Your Associates tracking ID is added to every link automatically.
   // Do not add prices: Amazon's rules only allow prices that update automatically.
+  // "sketch" holds the sizes in inches (from the Amazon listing) used to draw the hand sketch.
   const AMAZON_TAG = "nvprojects0b-20";
 
   const PICKS = [
-    { room: "Bedroom", title: "Walnut nightstand with two drawers", asin: "B0F2SD6BQR",
-      why: "Solid wood with a mid-century profile, and the wood is FSC-certified. The low 19.69 in height suits a low bed, and the two drawers keep the surface clear.",
+    { room: "Bedroom", title: "Nightstand in solid oak", asin: "B0F2SD6BQR",
+      material: "Solid oak, walnut finish",
+      features: "Two drawers with brass pulls, softened corners",
+      why: "A mid-century profile with two drawers that keep the surface clear. It suits a low bed.",
       tip: "Check the height against your mattress. The top should sit just below or level with it.",
-      colors: ["#5a3d2b", "#8a6244"] },
-    { room: "Living room", title: "Oval oak nesting coffee tables", asin: "B0DG5D3YJJ",
-      why: "Two solid oak tables in a soft pebble shape that nest together. Keep them tucked in for a small room, or pull them apart when you have guests.",
-      tip: "Stagger the heights and leave a clear walkway of about 45 cm around them.",
-      colors: ["#c9a97a", "#a9855a"] },
-    { room: "Living room", title: "Solid oak coffee table, 47 in", asin: "B0FK223CLW",
-      why: "A single, generous piece in solid oak that arrives fully assembled. At about 120 cm wide it anchors a sofa without crowding it.",
+      colors: ["#5a3d2b", "#8a6244"],
+      sketch: { type: "nightstand", w: 13.78, d: 15.75, h: 19.69 } },
+    { room: "Living room", title: "Nesting coffee tables in solid oak", asin: "B0DG5D3YJJ",
+      material: "Solid oak, natural finish",
+      features: "Nest together to save space, oval tops with no corners, a good choice with children at home",
+      why: "Two tables in a soft pebble shape that nest together. Keep them tucked in for a small room, or pull them apart when you have guests.",
+      tip: "Stagger the heights and leave a clear walkway of about 18 in around them.",
+      colors: ["#c9a97a", "#a9855a"],
+      sketch: { type: "nesting", large: { l: 33.46, w: 22.83, h: 15.74 }, small: { l: 25.6, w: 17.52, h: 19.69 } } },
+    { room: "Living room", title: "Coffee table in solid oak", asin: "B0FK223CLW",
+      material: "Solid oak, natural finish",
+      features: "Four drawers, arrives fully assembled, rounded edges and corners, a good choice with children at home",
+      why: "A single, generous piece that anchors a sofa without crowding it, and the drawers hold remotes and books.",
       tip: "Choose a table roughly two-thirds the length of your sofa.",
-      colors: ["#c4a273"] },
-    { room: "Dining room", title: "Extendable oak dining table, 47–63 in", asin: "B0FG2YW3RH",
-      why: "Solid oak that suits an apartment day to day and opens up to seat more when you host. A good fit for open-plan living where the table has to adapt.",
-      tip: "Allow about 90 cm behind each chair so people can sit and stand comfortably.",
-      colors: ["#d0b185", "#9d7b52"] }
+      colors: ["#c4a273"],
+      sketch: { type: "coffee", w: 47.24, d: 22.05, h: 16.53 } },
+    { room: "Dining room", title: "Extendable dining table in solid oak", asin: "B0FG2YW3RH",
+      material: "Solid oak, natural finish",
+      features: "Extends to seat more guests, rounded corners, a good choice with children at home",
+      why: "Suits an apartment day to day and opens up to seat more when you host. A good fit for open-plan living where the table has to adapt.",
+      tip: "Allow about 36 in behind each chair so people can sit and stand comfortably.",
+      colors: ["#d0b185", "#9d7b52"],
+      sketch: { type: "dining", l: 47.2, lx: 63, d: 29.5, h: 29.5 } }
   ];
 
-  // Build the cards (no need to edit below)
+  // ---- Hand-drawn 3D sketches: white lines, orange dimensions in inches ----
+  const BG = "#0B0B0B";                                               // same as the page background
+  const C30 = Math.cos(Math.PI / 6);
+  const P = (x, y, z) => [(x - y) * C30, (x + y) * 0.5 - z];          // isometric view
+  const inch = v => (Math.round(v * 10) / 10).toString() + "″";
+  const sizeText = s => s.type === "nesting"
+    ? "Large " + [s.large.l, s.large.w, s.large.h].map(v => Math.round(v * 10) / 10).join(" × ") + " in · Small " + [s.small.l, s.small.w, s.small.h].map(v => Math.round(v * 10) / 10).join(" × ") + " in"
+    : s.type === "dining"
+      ? "L " + inch(s.l) + " (extends to " + inch(s.lx) + ") × D " + inch(s.d) + " × H " + inch(s.h)
+      : "W " + inch(s.w) + " × D " + inch(s.d) + " × H " + inch(s.h);
+
+  function Sketch(seed) {
+    let s = seed;
+    this.r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    this.items = [];
+  }
+  Sketch.prototype = {
+    line(a, b, kind) { this.items.push({ t: "l", a: P(...a), b: P(...b), k: kind || "ink" }); },
+    path(pts3, kind, closed, fill) { this.items.push({ t: "p", pts: pts3.map(p => P(...p)), k: kind || "ink", open: !closed, fill }); },
+    // rounded rectangle in plan at height z; returns points with their angle (for the visible side)
+    rr(x0, y0, x1, y1, z, r, from, to) {
+      const c = [[x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180], [x1 - r, y0 + r, 270]];
+      const pts = [];
+      for (let a = from; a <= to + 0.01; a += 5) {
+        const k = ((Math.floor(((a % 360) + 360) % 360 / 90)) % 4), cc = c[k], rad = a * Math.PI / 180;
+        pts.push([cc[0] + r * Math.cos(rad), cc[1] + r * Math.sin(rad), z]);
+      }
+      return pts;
+    },
+    // a box with rounded vertical corners: top, visible lower edge and silhouette lines
+    roundBox(x0, y0, x1, y1, z0, z1, r) {
+      const top = this.rr(x0, y0, x1, y1, z1, r, 0, 355);
+      const lowVis = this.rr(x0, y0, x1, y1, z0, r, -45, 135);
+      const topVis = this.rr(x0, y0, x1, y1, z1, r, -45, 135);
+      this.path(lowVis.concat(topVis.slice().reverse()), "none", true, true);     // fill the sides
+      this.path(top, "ink", true, true);
+      this.path(lowVis, "ink");
+      this.line(lowVis[0], topVis[0]); this.line(lowVis[lowVis.length - 1], topVis[topVis.length - 1]);
+    },
+    // an oval top with thickness
+    // a box whose front profile (x-z) has rounded corners, extruded back along the depth
+    frontRoundBox(x0, x1, z0, z1, y0, y1, r) {
+      const c = [[x1 - r, z1 - r], [x0 + r, z1 - r], [x0 + r, z0 + r], [x1 - r, z0 + r]];
+      const prof = (y, from, to) => { const p = []; for (let a = from; a <= to + 0.01; a += 5) {
+        const k = Math.floor((((a % 360) + 360) % 360) / 90) % 4, q = a * Math.PI / 180;
+        p.push([c[k][0] + r * Math.cos(q), y, c[k][1] + r * Math.sin(q)]); } return p; };
+      const front = prof(y1, 0, 355), backVis = prof(y0, -45, 135), frontVis = prof(y1, -45, 135);
+      this.path(backVis.concat(frontVis.slice().reverse()), "none", true, true);    // fill top and side
+      this.path(backVis, "ink");
+      this.line(backVis[0], frontVis[0]); this.line(backVis[backVis.length - 1], frontVis[frontVis.length - 1]);
+      this.path(front, "ink", true, true);
+    },
+    ovalTop(cx, cy, z, rx, ry, t) {
+      const ring = (zz, a0, a1) => { const p = []; for (let a = a0; a <= a1 + 0.01; a += 6) { const q = a * Math.PI / 180; p.push([cx + rx * Math.cos(q), cy + ry * Math.sin(q), zz]); } return p; };
+      const lowVis = ring(z - t, -45, 135), topVis = ring(z, -45, 135);
+      this.path(lowVis.concat(topVis.slice().reverse()), "none", true, true);
+      this.path(ring(z, 0, 354), "ink", true, true);
+      this.path(lowVis, "ink");
+    },
+    leg(x, y, ztop, sx, sy, w0, w1) {                 // tapered leg seen from the front
+      const a = [x - w0, y, ztop], b = [x + w0, y, ztop], c = [x + sx + w1, y + sy, 0], d = [x + sx - w1, y + sy, 0];
+      this.path([a, d, c, b], "ink", true, true);
+    },
+    pull(x, y, z, rad) {                              // round pull on a front face (y = const)
+      const p = []; for (let a = 0; a < 360; a += 30) { const q = a * Math.PI / 180; p.push([x + rad * Math.cos(q), y, z + rad * Math.sin(q)]); }
+      this.path(p, "thin", true);
+    },
+    grain(x0, x1, y0, y1, z, n) {                     // a few faint wood-grain strokes on a top
+      for (let i = 0; i < n; i++) {
+        const y = y0 + (y1 - y0) * (0.2 + 0.6 * this.r()), xa = x0 + (x1 - x0) * (0.1 + 0.3 * this.r()), xb = xa + (x1 - x0) * (0.25 + 0.3 * this.r());
+        this.line([xa, y, z], [Math.min(xb, x1 - 1), y + (this.r() - 0.5), z], "faint");
+      }
+    },
+    dim(a, b, o, label) {
+      const A = a.map((v, i) => v + o[i]), B = b.map((v, i) => v + o[i]);
+      const e = o.map(v => v * 0.2), f = o.map(v => v * 1.15);
+      this.line(a.map((v, i) => v + e[i]), a.map((v, i) => v + f[i]), "ext");
+      this.line(b.map((v, i) => v + e[i]), b.map((v, i) => v + f[i]), "ext");
+      this.items.push({ t: "d", a: P(...A), b: P(...B), dir: P(...o), label });
+    },
+    svg(title) {
+      const W = 560, H = 330, fs = window.innerWidth < 600 ? 25 : 17;
+      let xs = [], ys = [];
+      this.items.forEach(it => (it.pts || [it.a, it.b]).forEach(p => { xs.push(p[0]); ys.push(p[1]); }));
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const dims = this.items.filter(i => i.t === "d").map(i => { const L = Math.hypot(...i.dir) || 1; return { ux: i.dir[0] / L, uy: i.dir[1] / L, w: i.label.length * fs * 0.51 + 20 }; });
+      const pL = Math.max(24, ...dims.filter(d => d.ux < -0.35).map(d => d.w)), pR = Math.max(24, ...dims.filter(d => d.ux > 0.35).map(d => d.w));
+      const pT = dims.some(d => d.uy < -0.35) ? 40 : 22, pB = dims.some(d => d.uy > 0.35) ? 44 : 22;
+      const k = Math.min((W - pL - pR) / (maxX - minX), (H - pT - pB) / (maxY - minY));
+      const ox = pL + (W - pL - pR - (maxX - minX) * k) / 2 - minX * k, oy = pT + (H - pT - pB - (maxY - minY) * k) / 2 - minY * k;
+      const T = p => [p[0] * k + ox, p[1] * k + oy];
+      const r = this.r, n = v => v.toFixed(1);
+      const wob = (a, b, amp, over) => {               // one slightly wobbly pen stroke
+        const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        const o1 = over * (0.3 + r()), o2 = over * (0.3 + r());
+        const A = [a[0] - ux * o1, a[1] - uy * o1], B = [b[0] + ux * o2, b[1] + uy * o2];
+        const m = (r() - 0.5) * amp * Math.min(1, L / 60);
+        const C = [(A[0] + B[0]) / 2 - uy * m, (A[1] + B[1]) / 2 + ux * m];
+        return `M${n(A[0])} ${n(A[1])}Q${n(C[0])} ${n(C[1])} ${n(B[0])} ${n(B[1])}`;
+      };
+      const smooth = pts => {                          // gently wobbly curve through many points
+        let d = `M${n(pts[0][0])} ${n(pts[0][1])}`;
+        for (let i = 1; i < pts.length; i++) { const j = (r() - 0.5) * 1.2; d += `L${n(pts[i][0] + j)} ${n(pts[i][1] - j)}`; }
+        return d;
+      };
+      const out = [];
+      const stroke = { ink: ["#F4F4F1", 1.5, 0.95], thin: ["#F4F4F1", 1, 0.8], faint: ["#F4F4F1", 0.8, 0.28], dash: ["#F4F4F1", 1.1, 0.75], ext: ["#FF8C42", 0.8, 0.7] };
+      this.items.forEach(it => {
+        if (it.t === "p") {
+          const pts = it.pts.map(T);
+          if (it.fill) out.push(`<path d="M${pts.map(p => n(p[0]) + " " + n(p[1])).join("L")}Z" fill="${BG}" stroke="none"/>`);
+          if (it.k === "none") return;
+          const [c, w, op] = stroke[it.k];
+          let d;
+          if (pts.length > 6) d = smooth(it.open ? pts : pts.concat([pts[0]]));
+          else { d = ""; const segs = it.open ? pts.length - 1 : pts.length; for (let i = 0; i < segs; i++) d += wob(pts[i], pts[(i + 1) % pts.length], 2.8, 3.5); }
+          out.push(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" stroke-linejoin="round"${it.k === "dash" ? ' stroke-dasharray="6 5"' : ""}/>`);
+          if (it.k === "ink") { let d2 = ""; if (pts.length > 6) d2 = smooth(it.open ? pts : pts.concat([pts[0]])); else { const segs = it.open ? pts.length - 1 : pts.length; for (let i = 0; i < segs; i++) d2 += wob(pts[i], pts[(i + 1) % pts.length], 3, 2); } out.push(`<path d="${d2}" fill="none" stroke="${c}" stroke-width="0.7" stroke-opacity="0.25" stroke-linecap="round"/>`); }
+        } else if (it.t === "l") {
+          const [c, w, op] = stroke[it.k];
+          out.push(`<path d="${wob(T(it.a), T(it.b), 2.8, it.k === "faint" ? 0 : 3.5)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round"/>`);
+        } else if (it.t === "d") {
+          const a = T(it.a), b = T(it.b);
+          out.push(`<path d="${wob(a, b, 1.5, 4)}" fill="none" stroke="#FF8C42" stroke-width="1.1" stroke-linecap="round"/>`);
+          [a, b].forEach(p => out.push(`<path d="M${n(p[0] - 4)} ${n(p[1] + 4)}L${n(p[0] + 4)} ${n(p[1] - 4)}" stroke="#FF8C42" stroke-width="1.6" stroke-linecap="round"/>`));
+          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, L = Math.hypot(...it.dir) || 1, ux = it.dir[0] / L, uy = it.dir[1] / L;
+          const anchor = ux > 0.35 ? "start" : ux < -0.35 ? "end" : "middle";
+          const tx = mx + ux * 14, ty = my + uy * 14 + (uy > 0.35 ? fs * 0.8 : uy < -0.35 ? -2 : fs * 0.35);
+          out.push(`<text x="${n(tx)}" y="${n(ty)}" text-anchor="${anchor}" class="sk-label" font-size="${fs}">${it.label}</text>`);
+        }
+      });
+      return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${out.join("")}</svg>`;
+    }
+  };
+
+  function drawSketch(spec, seed) {
+    const s = new Sketch(seed);
+    if (spec.type === "nightstand") {
+      const { w, d, h } = spec, zb = 6.2, ins = 1.3;
+      s.leg(ins, ins, zb, -0.3, -0.3, 0.6, 0.42);                                  // back leg
+      [[w - ins, ins, 0.3, -0.3], [ins, d - ins, -0.3, 0.3], [w - ins, d - ins, 0.3, 0.3]].forEach(l => s.leg(l[0], l[1], zb, l[2], l[3], 0.6, 0.42));   // legs first, so the body hides their hidden part
+      s.frontRoundBox(0, w, zb, h, 0, d, 1.8);   // rounded corners on the front profile
+      const m = 2.2, mid = (zb + h) / 2;
+      [[zb + m, mid - 0.25], [mid + 0.25, h - m]].forEach(([z0, z1]) => {
+        s.path([[m, d, z0], [w - m, d, z0], [w - m, d, z1], [m, d, z1]], "thin", true);
+        s.pull(w / 2, d, (z0 + z1) / 2, 0.45);
+      });
+      s.dim([0, d, 0], [w, d, 0], [0, 6, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [6, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-4, 4, 0], "H " + inch(h));
+    } else if (spec.type === "coffee") {
+      const { w, d, h } = spec, zb = 5.6, ins = 2.6, sp = 2.2;
+      s.leg(ins, ins, zb, -sp, -sp, 0.8, 0.45);
+      [[w - ins, ins, sp, -sp], [ins, d - ins, -sp, sp], [w - ins, d - ins, sp, sp]].forEach(l => s.leg(l[0], l[1], zb, l[2], l[3], 0.8, 0.45));   // legs first, so the body hides their hidden part
+      s.roundBox(0, 0, w, d, zb, h, 2.2);
+      const m = 2.4, mid = w / 2;
+      [[m, mid - 0.3], [mid + 0.3, w - m]].forEach(([x0, x1]) => {
+        s.path([[x0, d, zb + 1.2], [x1, d, zb + 1.2], [x1, d, h - 1.6], [x0, d, h - 1.6]], "thin", true);
+        s.pull((x0 + x1) / 2, d, (zb + h) / 2, 0.5);
+      });
+      s.dim([0, d, 0], [w, d, 0], [0, 8, 0], "W " + inch(w));
+      s.dim([w, 0, 0], [w, d, 0], [8, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-6, 6, 0], "H " + inch(h));
+    } else if (spec.type === "nesting") {
+      const L = spec.large, S = spec.small, big = [0, 0], small = [L.l * 0.42, -L.w * 0.55], t = 0.9;
+      const legs = (c, T, rx, ry, front) => [Math.PI * 0.5, Math.PI * 1.17, Math.PI * 1.83]
+        .filter(a => front === (Math.sin(a) + Math.cos(a) > 0))
+        .forEach(a => s.leg(c[0] + rx * 0.62 * Math.cos(a), c[1] + ry * 0.62 * Math.sin(a), T.h - t, 2 * Math.cos(a), 2 * Math.sin(a), 0.6, 0.35));
+      legs(small, S, S.l / 2, S.w / 2, false); legs(small, S, S.l / 2, S.w / 2, true); s.ovalTop(small[0], small[1], S.h, S.l / 2, S.w / 2, t);
+      legs(big, L, L.l / 2, L.w / 2, false); legs(big, L, L.l / 2, L.w / 2, true); s.ovalTop(big[0], big[1], L.h, L.l / 2, L.w / 2, t);
+      s.dim([-L.l / 2, L.w / 2 + 2, 0], [L.l / 2, L.w / 2 + 2, 0], [0, 5, 0], "L " + inch(L.l));
+      s.dim([-L.l / 2, 0, 0], [-L.l / 2, 0, L.h], [-5, 5, 0], "H " + inch(L.h));
+      s.dim([small[0] + S.l / 2, small[1], 0], [small[0] + S.l / 2, small[1], S.h], [5, -5, 0], "H " + inch(S.h));
+    } else if (spec.type === "dining") {
+      const { l, lx, d, h } = spec, t = 1.2, ins = 4, sp = 2;
+      s.leg(ins, ins, h - t, -sp, -sp, 0.9, 0.5);
+      s.path(s.rr(l - 3, 0, lx, d, h, 3, -90, 90).concat([[l, d, h]]).concat([[l, 0, h]]), "dash", true);    // extension leaf (dashed)
+      s.path(s.rr(l - 3, 0, lx, d, h - t, 3, -45, 90), "dash");
+      [[l - ins, ins, sp, -sp], [ins, d - ins, -sp, sp], [l - ins, d - ins, sp, sp]].forEach(g => s.leg(g[0], g[1], h - t, g[2], g[3], 0.9, 0.5));   // legs first, so the body hides their hidden part
+      s.roundBox(0, 0, l, d, h - t, h, 3);
+      s.dim([0, d, 0], [l, d, 0], [0, 7, 0], "L " + inch(l));
+      s.dim([0, 0, h], [lx, 0, h], [0, -7, 0], "extended " + inch(lx));
+      s.dim([lx, 0, h], [lx, d, h], [6, 0, 0], "D " + inch(d));
+      s.dim([0, d, 0], [0, d, h], [-6, 6, 0], "H " + inch(h));
+    }
+    return s;
+  }
+
+  // ---- Build the cards (no need to edit below) ----
   const grid = document.getElementById("picks");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   PICKS.forEach((p, i) => {
-    const card = document.createElement("article");
-    card.className = "pick";
-    const no = document.createElement("span"); no.className = "no"; no.textContent = String(i + 1).padStart(2, "0");
-    const h = document.createElement("h3"); h.textContent = p.title;
-    const room = document.createElement("p"); room.className = "room"; room.textContent = p.room;
-    const why = document.createElement("p"); why.textContent = p.why;
-    const tip = document.createElement("p"); tip.className = "tip";
-    const tl = document.createElement("strong"); tl.textContent = "Tip: ";
-    tip.append(tl, p.tip);
-    const foot = document.createElement("div"); foot.className = "foot";
-    const sw = document.createElement("div"); sw.className = "swatches"; sw.setAttribute("aria-hidden", "true");
-    (p.colors || []).forEach(c => { const d = document.createElement("i"); d.style.background = c; sw.appendChild(d); });
-    const a = document.createElement("a"); a.className = "btn";
+    const card = el("article", "pick");
+    const no = el("span", "no", String(i + 1).padStart(2, "0") + "   " + p.room);
+    const sk = el("figure", "sketch");
+    sk.innerHTML = drawSketch(p.sketch, 7 + i * 101).svg("Hand-drawn sketch of the " + p.title.toLowerCase() + " with its dimensions in inches");
+    const h = el("h3", null, p.title);
+    const fsc = el("span", "fsc", "FSC-certified wood");
+    const specs = el("dl", "specs");
+    [["Material", p.material], ["Features", p.features]].forEach(([k, v]) => { specs.append(el("dt", null, k), el("dd", null, v)); });
+    const why = el("p", "why"); why.append(el("strong", null, "Why I recommend it: "), p.why);
+    const tip = el("p", "tip"); tip.append(el("strong", null, "Tip: "), p.tip);
+    const foot = el("div", "foot");
+    const sw = el("div", "swatches"); sw.setAttribute("aria-hidden", "true");
+    (p.colors || []).forEach(c => { const d = el("i"); d.style.background = c; sw.appendChild(d); });
+    const a = el("a", "btn", "View on Amazon");
     a.href = "https://www.amazon.com/dp/" + p.asin + "?tag=" + AMAZON_TAG;
     a.target = "_blank"; a.rel = "sponsored nofollow noopener";
-    a.textContent = "View on Amazon";
     a.setAttribute("aria-label", "View " + p.title + " on Amazon");
     foot.append(sw, a);
-    card.append(no, h, room, why, tip, foot);
+    card.append(no, sk, h, fsc, specs, why, tip, foot);
     grid.appendChild(card);
   });
 </script>
